@@ -1,0 +1,741 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 師生對話平台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top App Header (Exact Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-lavender-soft flex items-center justify-center text-light-primary border border-light-outline-variant/40">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">師生對話平台</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名提問 · 真誠交流 AI 學習經驗</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <!-- COMPONENT: button-icon -->
+        <a href="#teacher-replies-heading" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="查看教師最新回覆" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </a>
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="有新通知" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-light-primary"></span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Section 1: Anonymous Ask Card -->
+      <section aria-labelledby="ask-heading" class="flex flex-col gap-3">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">shield_person</span>
+                <h2 id="ask-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">安心匿名發問</h2>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                系統會隱藏你的學號與姓名，教師僅能看見問題內容與主題標籤。
+              </p>
+            </div>
+          </header>
+
+          <div class="flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">本週已有 22 則師生互動</span>
+            <!-- COMPONENT: button-with-icon -->
+            <button id="toggle-composer-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-expanded="false" aria-controls="anonymous-composer" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_square</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">匿名提問 / 分享</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Inline Anonymous Question Form -->
+          <form id="anonymous-composer" class="hidden flex-col gap-3 pt-3 border-t border-light-outline-variant/40">
+            <label for="post-category" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">發表類型</label>
+            <select id="post-category" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+              <option value="teacher">向教師提問（將顯示於教師回覆專區）</option>
+              <option value="sharing">同學經驗分享（將顯示於經驗分享區）</option>
+            </select>
+
+            <label for="question-topic" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">選擇討論主題</label>
+            <select id="question-topic" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+              <option value="報告引用">報告引用與學術倫理</option>
+              <option value="思考依賴">AI 依賴與自主思考</option>
+              <option value="工具技巧">提問技巧與資料查證</option>
+              <option value="程式與數據">程式除錯與數據分析</option>
+            </select>
+
+            <label for="question-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">寫下你的困惑或經驗</label>
+            <textarea id="question-input" rows="3" placeholder="例如：寫通識報告時用 AI 潤飾語句，算不算違規？" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary"></textarea>
+
+            <div class="flex items-center justify-end gap-2">
+              <button id="cancel-composer-btn" type="button" class="px-4 py-2 rounded-full bg-lavender-soft text-light-primary font-label hover:bg-lavender-tint transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">取消</span>
+              </button>
+              <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">送出匿名貼文</span>
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- Search Bar -->
+      <section aria-label="搜尋師生討論與經驗分享" class="flex flex-col gap-2">
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="student-dialogue-search-input" type="search" placeholder="搜尋提問關鍵字、主題或教師回覆..." aria-label="搜尋提問關鍵字、主題或教師回覆" class="w-full rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </section>
+
+      <!-- Section 2: Teacher Replies (Separated) -->
+      <section aria-labelledby="teacher-replies-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">verified_user</span>
+            <h2 id="teacher-replies-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">教師回覆專區</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4 則解答</span>
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="篩選教師回覆主題" data-filter-group data-target-list="teacher-replies-list">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">全部</button>
+          <button type="button" data-filter="報告引用" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">報告引用</button>
+          <button type="button" data-filter="思考依賴" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">思考依賴</button>
+          <button type="button" data-filter="工具技巧" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">工具技巧</button>
+          <button type="button" data-filter="程式與數據" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">程式與數據</button>
+        </div>
+
+        <div id="teacher-replies-list" class="flex flex-col gap-3">
+          <!-- Teacher Reply Post 1 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">報告引用</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #402</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 小時前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              老師好，我用 AI 幫我整理英文文獻的重點摘要，再用自己的話寫進期末報告，這樣需要附上 AI 使用聲明嗎？
+            </p>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">陳教授 · 數位素養課程</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">教師回覆</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                非常好的習慣！只要有用 AI 整理架構或摘要，建議在參考文獻後加註一行「本報告使用 AI 輔助文獻整理，內容經作者查證與改寫」，透明標示就完全符合規範。
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Teacher Reply Post 2 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">思考依賴</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #189</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">昨天</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              最近寫報告前都會下意識先問 AI，很怕自己慢慢失去獨立思考能力，老師建議怎麼調整使用節奏？
+            </p>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">林助教 · 學習輔導</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">教師回覆</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                試試「先手寫 10 分鐘大綱，再打開 AI 對話」的原則，把 AI 當作檢視思考盲點的夥伴，而不是發想的起點。
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">24 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Teacher Reply Post 3 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">程式與數據</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #512</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2 天前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              程式作業卡關時，讓 AI 幫忙找出報錯原因並解釋邏輯，跟直接請它寫完整段程式碼，在批改標準上有什麼差別？
+            </p>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">王講師 · 程式設計實務</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">教師回覆</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                請 AI 除錯並解釋語法是完全鼓勵的！只要自己理解後親手重寫並加上註解說明思路，口試或上機時就能流暢解釋每行邏輯。
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">29 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Teacher Reply Post 4 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">工具技巧</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #634</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 天前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              我們在做問卷統計分析時，可以把受訪者的原始開放題回答貼給 AI 幫忙分類嗎？會不會有隱私疑慮？
+            </p>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">張教授 · 研究方法論</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">教師回覆</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                務必先將姓名、系級、聯絡方式等個資完全去識別化，並確認問卷知情同意書未禁止第三方工具處理，再進行主題歸納。
+              </p>
+            </div>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">21 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Peer Experience Sharing (Separated) -->
+      <section aria-labelledby="peer-sharing-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">diversity_3</span>
+            <h2 id="peer-sharing-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">同學經驗分享</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4 則心得</span>
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="篩選同學經驗分享主題" data-filter-group data-target-list="peer-sharing-list">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">全部</button>
+          <button type="button" data-filter="報告引用" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">報告引用</button>
+          <button type="button" data-filter="思考依賴" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">思考依賴</button>
+          <button type="button" data-filter="工具技巧" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">工具技巧</button>
+          <button type="button" data-filter="程式與數據" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant/40 hover:bg-lavender-soft hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">程式與數據</button>
+        </div>
+
+        <div id="peer-sharing-list" class="flex flex-col gap-3">
+          <!-- Peer Sharing Post 1 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">工具技巧</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #715</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2 天前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              分享一個降焦慮的小方法：我現在會在指令最後加上「請不要直接給我結論，改用三個反問引導我思考」，這樣寫完報告很有成就感！
+            </p>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">31 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Peer Sharing Post 2 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">報告引用</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #308</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 天前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              讀英文論文時我會先自己看 Abstract 和圖表，再請 AI 幫忙列出我沒看懂的專有名詞對照表，比整篇丟翻譯理解得深很多。
+            </p>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">27 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Peer Sharing Post 3 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">思考依賴</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #529</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">4 天前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              我們這組在分組報告前先約定好：每個人負責的部分要自己能口頭報告出來，AI 只能拿來檢查錯字跟排版，組員之間合作順暢很多。
+            </p>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">19 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Peer Sharing Post 4 -->
+          <article data-component-id="card-dialogue-post" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">程式與數據</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #614</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5 天前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              每次問完 AI 程式除錯後，我會把「為什麼錯」記在自己的錯誤筆記本裡，期中考不能用 AI 時真的救了我一命。
+            </p>
+
+            <footer class="flex items-center justify-between pt-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">35 位同學覺得有幫助</span>
+              <button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Exact Shell Parity, Active: 師生對話) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="../home/LearningHome.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+          </a>
+        </li>
+        <li>
+          <a href="../courses/CoursesAndQuizzes.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">課程單元</span>
+          </a>
+        </li>
+        <li>
+          <a href="#dialogue" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="../growth/PersonalGrowthLog.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">成長紀錄</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      // Anonymous question / sharing composer toggle & live post
+      var toggleBtn = document.getElementById('toggle-composer-btn');
+      var cancelBtn = document.getElementById('cancel-composer-btn');
+      var composer = document.getElementById('anonymous-composer');
+      var teacherList = document.getElementById('teacher-replies-list');
+      var sharingList = document.getElementById('peer-sharing-list');
+
+      if (toggleBtn && composer) {
+        toggleBtn.addEventListener('click', function () {
+          var isHidden = composer.classList.contains('hidden');
+          composer.classList.toggle('hidden', !isHidden);
+          composer.classList.toggle('flex', isHidden);
+          toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      if (cancelBtn && composer && toggleBtn) {
+        cancelBtn.addEventListener('click', function () {
+          composer.classList.add('hidden');
+          composer.classList.remove('flex');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      if (composer) {
+        composer.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var input = document.getElementById('question-input');
+          var topic = document.getElementById('question-topic');
+          var category = document.getElementById('post-category');
+          var text = input ? input.value.trim() : '';
+          if (!text) return;
+
+          var isSharing = category && category.value === 'sharing';
+          var targetList = isSharing ? sharingList : teacherList;
+          if (!targetList) return;
+
+          var article = document.createElement('article');
+          article.setAttribute('data-component-id', 'card-dialogue-post');
+          article.setAttribute('data-component-type', 'card');
+          article.setAttribute('data-component-variant', 'elevated');
+          article.className = 'w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm';
+          article.innerHTML =
+            '<header class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">' +
+                  '<span data-design-text-token="label-md" class="font-label text-label-md"></span>' +
+                '</span>' +
+                '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學（剛才）</span>' +
+              '</div>' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">剛剛</span>' +
+            '</header>' +
+            '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty"></p>' +
+            '<footer class="flex items-center justify-between pt-1">' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' +
+                (isSharing ? '0 位同學覺得有幫助' : '等待教師回覆') +
+              '</span>' +
+              (isSharing
+                ? '<button type="button" class="inline-flex items-center gap-1 text-light-primary hover:text-light-primary-container transition-colors duration-state-change">' +
+                    '<span class="material-symbols-outlined text-title-md" aria-hidden="true">thumb_up</span>' +
+                    '<span data-design-text-token="label-md" class="font-label text-label-md">有幫助</span>' +
+                  '</button>'
+                : '') +
+            '</footer>';
+
+          article.querySelector('span[data-design-text-token="label-md"]').textContent = topic ? topic.value : '討論';
+          article.querySelector('p[data-design-text-token="body-md"]').textContent = text;
+          targetList.prepend(article);
+
+          input.value = '';
+          composer.classList.add('hidden');
+          composer.classList.remove('flex');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // Helpful vote toggle on dialogue posts (delegated)
+      var mainEl = document.querySelector('main');
+      if (mainEl) {
+        mainEl.addEventListener('click', function (e) {
+          var btn = e.target.closest('article[data-component-id="card-dialogue-post"] footer button');
+          if (!btn) return;
+          var card = btn.closest('article[data-component-id="card-dialogue-post"]');
+          var countEl = card ? card.querySelector('footer span[data-design-text-token="body-sm"]') : null;
+          if (!countEl) return;
+
+          var voted = btn.getAttribute('data-voted') === 'true';
+          var match = countEl.textContent.match(/\d+/);
+          var count = match ? parseInt(match[0], 10) : 0;
+          if (voted) {
+            btn.setAttribute('data-voted', 'false');
+            countEl.textContent = (count - 1) + ' 位同學覺得有幫助';
+            btn.querySelector('span[data-design-text-token="label-md"]').textContent = '有幫助';
+          } else {
+            btn.setAttribute('data-voted', 'true');
+            countEl.textContent = (count + 1) + ' 位同學覺得有幫助';
+            btn.querySelector('span[data-design-text-token="label-md"]').textContent = '已覺得有幫助';
+          }
+        });
+      }
+
+      // Topic filter chips & search bar combined
+      var searchInput = document.getElementById('student-dialogue-search-input');
+      var filterGroups = Array.from(document.querySelectorAll('[data-filter-group]'));
+      var activeFilters = {};
+
+      function applyDialogueFilters() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        filterGroups.forEach(function (group) {
+          var targetId = group.getAttribute('data-target-list');
+          var listEl = targetId ? document.getElementById(targetId) : null;
+          if (!listEl) return;
+
+          var filter = activeFilters[targetId] || 'all';
+          var visibleCount = 0;
+          listEl.querySelectorAll('article[data-component-id="card-dialogue-post"]').forEach(function (card) {
+            var topicEl = card.querySelector('header span[data-design-text-token="label-md"]');
+            var topic = topicEl ? topicEl.textContent.trim() : '';
+            var text = (card.textContent || '').toLowerCase();
+            var show = (filter === 'all' || topic === filter) && (!query || text.indexOf(query) !== -1);
+            card.classList.toggle('hidden', !show);
+            card.classList.toggle('flex', show);
+            if (show) visibleCount += 1;
+          });
+
+          var section = listEl.closest('section');
+          var badgeEl = section ? section.querySelector('span[data-design-text-token="label-sm"]') : null;
+          if (badgeEl) {
+            badgeEl.textContent = visibleCount + (targetId === 'teacher-replies-list' ? ' 則解答' : ' 則心得');
+          }
+        });
+      }
+
+      filterGroups.forEach(function (group) {
+        var targetId = group.getAttribute('data-target-list');
+        if (targetId) activeFilters[targetId] = 'all';
+
+        var chips = Array.from(group.querySelectorAll('.filter-chip'));
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var filter = chip.getAttribute('data-filter') || 'all';
+            if (targetId) activeFilters[targetId] = filter;
+            chips.forEach(function (c) {
+              var isActive = c === chip;
+              c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+              if (isActive) {
+                c.classList.add('bg-light-primary', 'text-light-on-primary');
+                c.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant/40', 'hover:bg-lavender-soft', 'hover:text-light-primary');
+              } else {
+                c.classList.remove('bg-light-primary', 'text-light-on-primary');
+                c.classList.add('bg-light-surface-container', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant/40', 'hover:bg-lavender-soft', 'hover:text-light-primary');
+              }
+            });
+            applyDialogueFilters();
+          });
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyDialogueFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

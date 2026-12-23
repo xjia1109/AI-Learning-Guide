@@ -1,0 +1,6 @@
+{
+  "name": "AI學習指南",
+  "description": "協助學生建立正確 AI 素養與獨立思考習慣的師生互動學習平台，含課程單元、隨堂測驗、AI 使用指引、匿名師生對話、個人成長紀錄與教師管理端。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

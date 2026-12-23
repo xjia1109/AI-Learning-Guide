@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 測驗結算</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="CoursesAndQuizzes.html" aria-label="返回課程與測驗" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">隨堂測驗結算</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">報告撰寫的學術倫理邊界</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Result Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-5">
+
+      <!-- Result Hero Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-6 flex flex-col items-center text-center gap-4 shadow-sm">
+        <div class="w-14 h-14 rounded-full bg-lavender-soft text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">workspace_premium</span>
+        </div>
+
+        <!-- COMPONENT: badge-success -->
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container-low text-success border border-success/20">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">通過單元測驗</span>
+        </span>
+
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-primary tabular-nums">80 分</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">答對 4 / 5 題 · 獲得自主學習里程碑進度</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+          你已經清楚掌握報告撰寫時與 AI 協作的安全界線，能更安心地完成課業！
+        </p>
+      </article>
+
+      <!-- Wrong Answer Review Card -->
+      <section aria-labelledby="review-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="review-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">錯題與重點複習</h2>
+          <a href="InteractiveQuizPlay.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">重新挑戰</a>
+        </div>
+
+        <article data-component-id="card-quiz-review" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">第 2 題解析</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error">需再留意</span>
+          </header>
+
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">
+            AI 提供的期刊文獻標題可以直接放進報告的參考文獻嗎？
+          </h3>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">正確做法</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+              不行直接引用！生成式 AI 可能會虛構不存在的論文，務必先透過 Google Scholar 或圖書館資料庫核對原文。
+            </p>
+          </div>
+        </article>
+
+        <article data-component-id="card-quiz-review" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">第 3 題重點</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">已掌握</span>
+          </header>
+
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">
+            先手寫自己的摘要與疑問，再請 AI 檢查盲點
+          </h3>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">延伸應用</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+              可搭配資源庫的「蘇格拉底式提問法」模板，讓 AI 反問你的論點漏洞，持續訓練獨立思考。
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Task Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-page-margin py-3 flex items-center justify-between gap-3">
+      <a href="CoursesAndQuizzes.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-lavender-soft text-light-primary font-label hover:bg-lavender-tint transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">返回課程列表</span>
+      </a>
+      <a href="../growth/PersonalGrowthLog.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">查看個人成長紀錄</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

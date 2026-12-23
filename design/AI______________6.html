@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 隨堂測驗挑戰</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../home/LearningHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回首頁" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">隨堂測驗挑戰</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">透過情境判斷檢驗 AI 素養</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-lavender-soft text-light-primary shrink-0">
+        <span id="quiz-score-badge" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">已答 0 / 3</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Section 1: Quiz Progress Overview -->
+      <section aria-labelledby="quiz-progress-heading" class="flex flex-col gap-3">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <h2 id="quiz-progress-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">資料查證與倫理邊界測驗</h2>
+            <span id="quiz-progress-pct" data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">0%</span>
+          </header>
+          <div class="w-full h-2.5 rounded-full bg-lavender-soft overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full rounded-full bg-light-primary transition-all duration-state-change" style="width: 0%;"></div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            完成以下 3 題互動情境題後，即可查看詳細解析與個人學習建議。
+          </p>
+        </article>
+      </section>
+
+      <!-- Section 2: Interactive Quiz Questions -->
+      <section aria-labelledby="quiz-questions-heading" class="flex flex-col gap-4">
+        <h2 id="quiz-questions-heading" class="sr-only">測驗題目列表</h2>
+
+        <!-- Question 1 -->
+        <article data-component-id="card-quiz-play" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">第 1 題 · 情境單選</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">引用規範</span>
+          </header>
+
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">
+            請 AI 協助列出期末報告的研究架構大綱，後續內容全由自己查證撰寫，是否符合規範？
+          </h3>
+
+          <div class="play-quiz-group flex flex-col gap-2" data-feedback-id="play-fb-1">
+            <button type="button" data-correct="true" data-explain="答對了！用 AI 協助發想架構並由自己實作內容，只要附上簡短使用說明即符合學術倫理。" class="play-opt w-full text-left px-4 py-3 rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low hover:bg-lavender-soft/60 text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">A. 符合，建議於報告末附上輔助大綱說明</span>
+            </button>
+            <button type="button" data-correct="false" data-explain="再想一下喔！發想架構是常見的合理輔助方式，重點是核心論點與寫作由自己完成。" class="play-opt w-full text-left px-4 py-3 rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low hover:bg-lavender-soft/60 text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">B. 不符合，連大綱都只能完全自己發想</span>
+            </button>
+          </div>
+
+          <p id="play-fb-1" class="hidden rounded-sm bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface-variant text-balance"></p>
+        </article>
+
+        <!-- Question 2 -->
+        <article data-component-id="card-quiz-play" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">第 2 題 · 是非判斷</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">幻覺辨識</span>
+          </header>
+
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">
+            AI 生成的統計數據只要看起來合理且有附上來源年份，就不需要再回到原始報告確認。
+          </h3>
+
+          <div class="play-quiz-group grid grid-cols-2 gap-2.5" data-feedback-id="play-fb-2">
+            <button type="button" data-correct="false" data-explain="不正確喔！AI 經常捏造看似合理的年份與數據，務必回到原始統計機構或論文確認。" class="play-opt text-center px-4 py-3 rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low hover:bg-lavender-soft/60 text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">正確 (O)</span>
+            </button>
+            <button type="button" data-correct="true" data-explain="答對了！任何數據與引文都必須經過原始來源查證，避免把 AI 幻覺帶進報告。" class="play-opt text-center px-4 py-3 rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low hover:bg-lavender-soft/60 text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">錯誤 (X)</span>
+            </button>
+          </div>
+
+          <p id="play-fb-2" class="hidden rounded-sm bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface-variant text-balance"></p>
+        </article>
+
+        <!-- Question 3 -->
+        <article data-component-id="card-quiz-play" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">第 3 題 · 習慣養成</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">獨立思考</span>
+          </header>
+
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">
+            遇到困難的閱讀文獻時，哪一種做法最能降低對 AI 的依賴焦慮？
+          </h3>
+
+          <div class="play-quiz-group flex flex-col gap-2" data-feedback-id="play-fb-3">
+            <button type="button" data-correct="true" data-explain="太棒了！先寫下自己的初步理解，再請 AI 補充盲點，能確保思考主導權一直在你手上。" class="play-opt w-full text-left px-4 py-3 rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low hover:bg-lavender-soft/60 text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">A. 先自己寫出一段摘要，再請 AI 檢查遺漏重點</span>
+            </button>
+            <button type="button" data-correct="false" data-explain="直接請 AI 總結雖然快，但長期下來容易跳過思考過程，建議先自己閱讀並寫下疑問。" class="play-opt w-full text-left px-4 py-3 rounded-sm border border-light-outline-variant/60 bg-light-surface-container-low hover:bg-lavender-soft/60 text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md">B. 直接貼上整篇文獻請 AI 產出結論</span>
+            </button>
+          </div>
+
+          <p id="play-fb-3" class="hidden rounded-sm bg-light-surface-container-low p-3 font-body text-body-sm text-light-on-surface-variant text-balance"></p>
+        </article>
+
+        <!-- Submit to Result Summary -->
+        <a href="QuizResultSummary.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">完成測驗並查看結算</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Exact Shell Parity, Active: 課程測驗) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="../home/LearningHome.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+          </a>
+        </li>
+        <li>
+          <a href="CoursesAndQuizzes.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">課程單元</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dialogue/TeacherStudentDialogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="../growth/PersonalGrowthLog.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">成長紀錄</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var groups = document.querySelectorAll('.play-quiz-group');
+      var answeredSet = new Set();
+      var scoreBadge = document.getElementById('quiz-score-badge');
+      var progressPct = document.getElementById('quiz-progress-pct');
+      var progressBar = document.getElementById('quiz-progress-bar');
+
+      groups.forEach(function (group, idx) {
+        var opts = group.querySelectorAll('.play-opt');
+        var fbId = group.getAttribute('data-feedback-id');
+        var fbEl = fbId ? document.getElementById(fbId) : null;
+
+        opts.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var isCorrect = btn.getAttribute('data-correct') === 'true';
+            var explain = btn.getAttribute('data-explain') || '';
+            opts.forEach(function (o) {
+              o.classList.remove('border-light-primary', 'bg-lavender-soft');
+            });
+            btn.classList.add('border-light-primary', 'bg-lavender-soft');
+            if (fbEl) {
+              fbEl.classList.remove('hidden', 'text-success', 'text-warning');
+              fbEl.classList.add(isCorrect ? 'text-success' : 'text-warning');
+              fbEl.textContent = explain;
+            }
+            answeredSet.add(idx);
+            var count = answeredSet.size;
+            var pct = Math.round((count / groups.length) * 100);
+            if (scoreBadge) scoreBadge.textContent = '已答 ' + count + ' / ' + groups.length;
+            if (progressPct) progressPct.textContent = pct + '%';
+            if (progressBar) progressBar.style.width = pct + '%';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 作業繳交與 AI 聲明</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="CoursesAndQuizzes.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回課程單元" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight text-balance">作業繳交與 AI 聲明</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">期末報告初稿 · 截止 12/18 23:59</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Section 1: Assignment Brief -->
+      <section aria-labelledby="assignment-brief-heading" class="flex flex-col gap-3">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h2 id="assignment-brief-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">期末報告初稿</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">陳教授 · 建議字數 2,000 字以上</p>
+            </div>
+            <!-- COMPONENT: badge-status -->
+            <span id="assignment-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">尚未繳交</span>
+            </span>
+          </header>
+
+          <div class="bg-light-surface-container-low rounded-sm p-3.5 flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">本作業 AI 使用規範</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              允許使用 AI 進行大綱發想、外文翻譯與文法潤飾，請於下方誠實勾選使用範圍並附上查證說明。
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 2: Submission & AI Declaration Form -->
+      <section id="submission-section" aria-labelledby="submission-form-heading" class="flex flex-col gap-3">
+        <h2 id="submission-form-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">填寫繳交內容</h2>
+
+        <form id="assignment-form" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-5 shadow-sm">
+          <!-- Report Title -->
+          <div class="flex flex-col gap-1.5">
+            <label for="report-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">報告主題名稱</label>
+            <input id="report-title" type="text" required placeholder="例如：《生成式 AI 對新聞媒體查證流程的影響》" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <!-- File Upload Picker -->
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">上傳報告檔案（PDF / DOCX）</span>
+            <label for="report-file" class="flex items-center justify-between gap-3 rounded-sm border border-dashed border-light-outline-variant bg-light-surface-container-low px-4 py-3 cursor-pointer hover:border-light-primary/60 hover:bg-lavender-soft/40 transition-colors duration-state-change">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">upload_file</span>
+                <span id="file-name-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">點擊選擇報告檔案</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary shrink-0">瀏覽</span>
+              <input id="report-file" type="file" accept=".pdf,.doc,.docx" class="sr-only">
+            </label>
+          </div>
+
+          <!-- AI Usage Scope Checkboxes -->
+          <fieldset class="flex flex-col gap-2.5">
+            <legend data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-1">AI 輔助使用範圍（可複選）</legend>
+
+            <label class="flex items-center gap-3 rounded-sm bg-light-surface-container-low px-3.5 py-2.5 cursor-pointer">
+              <input type="checkbox" name="ai-scope" value="完全獨立完成（未使用 AI）" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">完全獨立完成（未使用任何 AI 工具）</span>
+            </label>
+
+            <label class="flex items-center gap-3 rounded-sm bg-light-surface-container-low px-3.5 py-2.5 cursor-pointer">
+              <input type="checkbox" name="ai-scope" value="文獻大綱發想" checked class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">文獻閱讀與架構大綱發想</span>
+            </label>
+
+            <label class="flex items-center gap-3 rounded-sm bg-light-surface-container-low px-3.5 py-2.5 cursor-pointer">
+              <input type="checkbox" name="ai-scope" value="外文翻譯輔助" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">外文期刊段落翻譯輔助</span>
+            </label>
+
+            <label class="flex items-center gap-3 rounded-sm bg-light-surface-container-low px-3.5 py-2.5 cursor-pointer">
+              <input type="checkbox" name="ai-scope" value="文法與詞彙潤飾" class="rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">個人撰寫後之文法與詞彙潤飾</span>
+            </label>
+          </fieldset>
+
+          <!-- Specific Declaration Note -->
+          <div class="flex flex-col gap-1.5">
+            <label for="ai-note" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">具體使用段落與查證說明</label>
+            <textarea id="ai-note" rows="3" required placeholder="請簡述使用了哪款 AI 工具、輔助了哪個段落，以及你如何查證資料來源..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3.5 py-2.5 focus:border-light-primary focus:ring-light-primary"></textarea>
+          </div>
+
+          <!-- Academic Integrity Confirmation -->
+          <label class="flex items-start gap-3 pt-1 cursor-pointer">
+            <input type="checkbox" required class="mt-0.5 rounded text-light-primary focus:ring-light-primary border-light-outline-variant">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              我確認本報告核心論點為本人獨立思考撰寫，且已如實申報 AI 輔助範圍與文獻出處。
+            </span>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">送出作業與 AI 聲明</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Section 3: Submitted Confirmation (Hidden until submit) -->
+      <section id="submitted-section" hidden aria-labelledby="submitted-heading" class="flex flex-col gap-3">
+        <article data-component-id="card-submission-done" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-success/30 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-success">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <h2 id="submitted-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">作業與 AI 聲明已送出</h2>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-success border border-success/20">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">待教師批閱</span>
+            </span>
+          </header>
+
+          <div class="bg-light-surface-container-low rounded-sm p-4 flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">你的聲明摘要</span>
+            <p id="summary-title" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+            <p id="summary-scope" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+            <p id="summary-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty"></p>
+          </div>
+
+          <a href="CoursesAndQuizzes.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-lavender-soft text-light-primary border border-light-outline-variant font-label hover:bg-lavender-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">返回課程單元</span>
+          </a>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Exact Shell Parity, Active: 課程單元) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="../home/LearningHome.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+          </a>
+        </li>
+        <li>
+          <a href="CoursesAndQuizzes.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">課程單元</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dialogue/TeacherStudentDialogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="../growth/PersonalGrowthLog.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">成長紀錄</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var fileInput = document.getElementById('report-file');
+      var fileNameLabel = document.getElementById('file-name-label');
+      if (fileInput && fileNameLabel) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            fileNameLabel.textContent = fileInput.files[0].name;
+          }
+        });
+      }
+
+      var form = document.getElementById('assignment-form');
+      var submissionSection = document.getElementById('submission-section');
+      var submittedSection = document.getElementById('submitted-section');
+      var statusBadge = document.getElementById('assignment-status-badge');
+
+      if (form && submissionSection && submittedSection) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var title = document.getElementById('report-title').value.trim();
+          var note = document.getElementById('ai-note').value.trim();
+          var checkedScopes = Array.from(document.querySelectorAll('input[name="ai-scope"]:checked')).map(function (el) {
+            return el.value;
+          });
+
+          document.getElementById('summary-title').textContent = '主題：' + title;
+          document.getElementById('summary-scope').textContent = '使用範圍：' + (checkedScopes.length ? checkedScopes.join('、') : '未勾選');
+          document.getElementById('summary-note').textContent = '查證說明：' + note;
+
+          submissionSection.setAttribute('hidden', '');
+          submittedSection.removeAttribute('hidden');
+
+          if (statusBadge) {
+            statusBadge.className = 'shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-success border border-success/20';
+            statusBadge.querySelector('span').textContent = '已繳交';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

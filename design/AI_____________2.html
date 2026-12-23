@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 教師端總覽</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top Teacher App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-lavender-soft flex items-center justify-center text-light-primary border border-light-outline-variant/40">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">AI學習指南</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">教師端</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">陳教授 · 數位素養與批判思考</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../home/LearningHome.html" aria-label="切換學生視角" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">學生版</span>
+        </a>
+        <a href="../auth/LoginEntry.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="登出回到登入頁" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Section 1: Class AI Literacy & Student Anxiety Overview -->
+      <section aria-labelledby="class-overview-heading" class="flex flex-col gap-3">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h2 id="class-overview-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">班級 AI 素養與困惑總覽</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">128 位修課學生 · 作業平均繳交率 88%</p>
+            </div>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">5 則待回覆</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-light-surface-container-low rounded-sm p-3 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">主要困惑：引用規範</span>
+              <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-primary tabular-nums">48%</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-sm p-3 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">依賴焦慮回報</span>
+              <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">32%</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+            本週學生多集中在「文獻翻譯與摘要如何標註」提問，建議於下次課堂補充說明。
+          </p>
+        </article>
+      </section>
+
+      <!-- Section 2A: Pending Anonymous Student Questions -->
+      <section aria-labelledby="pending-questions-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="pending-questions-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">待回覆匿名提問</h2>
+          <a href="TeacherDialogue.html" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary hover:bg-lavender-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">共 5 則 · 查看全部</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <!-- Question 1 -->
+          <article data-component-id="card-teacher-question" data-component-type="card" data-component-variant="action" class="question-card w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">思考依賴</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #512</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2 小時前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">
+              老師好，寫期末報告時我先用 AI 列出大綱，再自己查資料寫內容，這樣長期下來會讓獨立思考能力退化嗎？
+            </p>
+
+            <div class="reply-box hidden flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40">
+              <textarea rows="2" placeholder="輸入回覆給這位同學的建議..." class="reply-input w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary"></textarea>
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" class="cancel-reply-btn px-4 py-1.5 rounded-full bg-lavender-soft text-light-primary font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">取消</span>
+                </button>
+                <button type="button" class="send-reply-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">送出回覆</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="teacher-reply-preview hidden bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">已回覆 · 陳教授</span>
+              <p data-design-text-token="body-sm" class="reply-text font-body text-body-sm text-light-on-surface-variant text-balance"></p>
+            </div>
+
+            <footer class="flex items-center justify-end pt-1">
+              <button type="button" class="open-reply-btn inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">reply</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">回覆同學</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Question 2 -->
+          <article data-component-id="card-teacher-question" data-component-type="card" data-component-variant="action" class="question-card w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">報告引用</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #208</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5 小時前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">
+              如果請 AI 幫忙翻譯外文期刊段落來輔助理解，參考文獻要怎麼標註比較妥當？
+            </p>
+
+            <div class="reply-box hidden flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40">
+              <textarea rows="2" placeholder="輸入回覆給這位同學的建議..." class="reply-input w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary"></textarea>
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" class="cancel-reply-btn px-4 py-1.5 rounded-full bg-lavender-soft text-light-primary font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">取消</span>
+                </button>
+                <button type="button" class="send-reply-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">送出回覆</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="teacher-reply-preview hidden bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">已回覆 · 陳教授</span>
+              <p data-design-text-token="body-sm" class="reply-text font-body text-body-sm text-light-on-surface-variant text-balance"></p>
+            </div>
+
+            <footer class="flex items-center justify-end pt-1">
+              <button type="button" class="open-reply-btn inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">reply</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">回覆同學</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Question 3 -->
+          <article data-component-id="card-teacher-question" data-component-type="card" data-component-variant="action" class="question-card w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">資料查證</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">匿名同學 #347</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8 小時前</span>
+            </header>
+
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">
+              請問 AI 提供的期刊年份與 DOI 編號要如何快速確認是不是編造的？
+            </p>
+
+            <div class="reply-box hidden flex-col gap-2.5 pt-2 border-t border-light-outline-variant/40">
+              <textarea rows="2" placeholder="輸入回覆給這位同學的建議..." class="reply-input w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary"></textarea>
+              <div class="flex items-center justify-end gap-2">
+                <button type="button" class="cancel-reply-btn px-4 py-1.5 rounded-full bg-lavender-soft text-light-primary font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">取消</span>
+                </button>
+                <button type="button" class="send-reply-btn px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">送出回覆</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="teacher-reply-preview hidden bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success">已回覆 · 陳教授</span>
+              <p data-design-text-token="body-sm" class="reply-text font-body text-body-sm text-light-on-surface-variant text-balance"></p>
+            </div>
+
+            <footer class="flex items-center justify-end pt-1">
+              <button type="button" class="open-reply-btn inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">reply</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">回覆同學</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2B: Answered Questions -->
+      <section aria-labelledby="answered-questions-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="answered-questions-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">已公開回覆</h2>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2 則</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <article data-component-id="card-teacher-answered" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">報告引用</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">已公開回覆</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">
+              用 AI 幫我整理英文文獻摘要後，再用自己的話寫進期末報告，需要附上 AI 使用聲明嗎？
+            </p>
+            <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                建議在參考文獻後加註一行 AI 輔助說明，透明標示就完全符合規範。
+              </p>
+            </div>
+          </article>
+
+          <article data-component-id="card-teacher-answered" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">簡報規範</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">已公開回覆</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-balance">
+              期末口頭報告的投影片如果想用 AI 生成示意圖，需要另外標註嗎？
+            </p>
+            <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">
+                若簡報中使用 AI 生成示意圖，請在圖片下方加註「AI 生成示意圖」與工具名稱即可。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Teacher Management Shortcuts -->
+      <section aria-labelledby="teacher-tools-heading" class="flex flex-col gap-3">
+        <h2 id="teacher-tools-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">教學與活動管理</h2>
+
+        <div class="grid grid-cols-2 gap-3 items-stretch">
+          <a href="TeacherAssignmentReview.html" data-component-id="card-feature-tile" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 transition-colors duration-state-change">
+            <div class="w-9 h-9 rounded-sm bg-lavender-soft text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">作業區管理</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 項作業任務</p>
+            </div>
+          </a>
+
+          <a href="TeacherAssignmentReview.html" data-component-id="card-feature-tile" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 transition-colors duration-state-change">
+            <div class="w-9 h-9 rounded-sm bg-lavender-soft text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rate_review</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">作業區評分</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 份待評分</p>
+            </div>
+          </a>
+
+          <a href="../guidelines/AIUsageGuidelines.html" data-component-id="card-feature-tile" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 transition-colors duration-state-change">
+            <div class="w-9 h-9 rounded-sm bg-lavender-soft text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">課程 AI 指引</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">檢視與更新規範</p>
+            </div>
+          </a>
+
+          <a href="TeacherEvents.html" data-component-id="card-feature-tile" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 transition-colors duration-state-change">
+            <div class="w-9 h-9 rounded-sm bg-lavender-soft text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">座談活動管理</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/08 已報名 38 人</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Teacher Bottom Navigation Bar -->
+    <nav aria-label="教師端導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="#teacher-home" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">總覽</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherAssignmentReview.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">作業評分</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherDialogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherEvents.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">活動管理</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.question-card').forEach(function (card) {
+        var openBtn = card.querySelector('.open-reply-btn');
+        var replyBox = card.querySelector('.reply-box');
+        var cancelBtn = card.querySelector('.cancel-reply-btn');
+        var sendBtn = card.querySelector('.send-reply-btn');
+        var input = card.querySelector('.reply-input');
+        var preview = card.querySelector('.teacher-reply-preview');
+        var previewText = card.querySelector('.reply-text');
+
+        if (openBtn && replyBox) {
+          openBtn.addEventListener('click', function () {
+            replyBox.classList.remove('hidden');
+            replyBox.classList.add('flex');
+            openBtn.classList.add('hidden');
+          });
+        }
+        if (cancelBtn && replyBox && openBtn) {
+          cancelBtn.addEventListener('click', function () {
+            replyBox.classList.add('hidden');
+            replyBox.classList.remove('flex');
+            openBtn.classList.remove('hidden');
+          });
+        }
+        if (sendBtn && input && preview && previewText && replyBox) {
+          sendBtn.addEventListener('click', function () {
+            var val = input.value.trim();
+            if (!val) return;
+            previewText.textContent = val;
+            preview.classList.remove('hidden');
+            preview.classList.add('flex');
+            replyBox.classList.add('hidden');
+            replyBox.classList.remove('flex');
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

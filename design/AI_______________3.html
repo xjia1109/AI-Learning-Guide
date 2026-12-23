@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 教師端新增活動</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="TeacherEvents.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回教師端活動管理" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">新增校園活動</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">發布後同步顯示於教師與學生端</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Publish Success Banner -->
+      <section id="publish-success-banner" hidden aria-live="polite" class="flex flex-col gap-3">
+        <article class="w-full bg-light-surface-container-lowest border border-success/40 rounded-md p-5 flex flex-col gap-3 shadow-sm">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-lg text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">活動已發布並同步</h2>
+              <p id="publish-success-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                已加入學期活動列表與學生端校園活動專區，學生現在即可報名參加。
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="TeacherEvents.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">查看活動管理</span>
+            </a>
+            <a href="../events/CampusEvents.html" class="flex-1 inline-flex items-center justify-center px-4 py-2 rounded-full bg-lavender-soft text-light-primary border border-light-outline-variant font-label hover:bg-lavender-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">預覽學生端</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Event Creation Form -->
+      <section aria-labelledby="create-event-heading" class="flex flex-col gap-3">
+        <h2 id="create-event-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">活動基本資訊</h2>
+
+        <form id="create-event-form" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="event-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">活動名稱</label>
+            <input id="event-title" type="text" required value="期末報告查證與 AI 聲明實作" placeholder="例如：期末論文查證與 AI 工具實作" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="event-category" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">活動分類</label>
+              <select id="event-category" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+                <option value="workshop" data-label="工作坊">工作坊</option>
+                <option value="forum" data-label="師生座談會">師生座談會</option>
+                <option value="lecture" data-label="實戰講座">實戰講座</option>
+                <option value="ethics" data-label="學術倫理">學術倫理</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="event-quota" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">開放名額</label>
+              <input id="event-quota" type="number" min="10" max="300" value="50" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="event-time" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">活動時間</label>
+              <input id="event-time" type="text" required value="12/29 (二) 14:00" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="event-location" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">活動地點</label>
+              <input id="event-location" type="text" required value="圖書館 B1 創新沙龍" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-sm px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="event-desc" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">活動簡介與議程重點</label>
+            <textarea id="event-desc" rows="3" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary">現場帶領同學演練期末報告文獻查證流程，並示範如何撰寫透明且具體的 AI 使用聲明。</textarea>
+          </div>
+
+          <footer class="flex items-center justify-end gap-2 pt-1">
+            <a href="TeacherEvents.html" class="px-4 py-2 rounded-full bg-lavender-soft text-light-primary font-label hover:bg-lavender-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">取消</span>
+            </a>
+            <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">發布並同步</span>
+            </button>
+          </footer>
+        </form>
+      </section>
+
+      <!-- Live Student-Side Card Preview -->
+      <section aria-labelledby="preview-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="preview-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">學生端顯示預覽</h2>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">即時連動</span>
+          </span>
+        </div>
+
+        <article data-component-id="card-event-preview" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex flex-col gap-3 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span id="preview-category" data-design-text-token="label-md" class="font-label text-label-md">工作坊</span>
+            </span>
+            <span id="preview-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/29 (二) 14:00</span>
+          </header>
+          <div class="flex flex-col gap-1">
+            <h3 id="preview-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">期末報告查證與 AI 聲明實作</h3>
+            <p id="preview-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">圖書館 B1 創新沙龍 · 尚餘 50 / 50 名</p>
+          </div>
+          <p id="preview-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant rounded-sm bg-light-surface-container-low p-3">
+            現場帶領同學演練期末報告文獻查證流程，並示範如何撰寫透明且具體的 AI 使用聲明。
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Teacher Bottom Navigation Bar -->
+    <nav aria-label="教師端導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="TeacherDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">總覽</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherAssignmentReview.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">作業評分</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherDialogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherEvents.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">活動管理</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var titleInput = document.getElementById('event-title');
+      var categorySelect = document.getElementById('event-category');
+      var quotaInput = document.getElementById('event-quota');
+      var timeInput = document.getElementById('event-time');
+      var locationInput = document.getElementById('event-location');
+      var descInput = document.getElementById('event-desc');
+
+      var previewCategory = document.getElementById('preview-category');
+      var previewTime = document.getElementById('preview-time');
+      var previewTitle = document.getElementById('preview-title');
+      var previewMeta = document.getElementById('preview-meta');
+      var previewDesc = document.getElementById('preview-desc');
+
+      var form = document.getElementById('create-event-form');
+      var successBanner = document.getElementById('publish-success-banner');
+      var successDesc = document.getElementById('publish-success-desc');
+
+      function getCategoryLabel() {
+        if (!categorySelect) return '工作坊';
+        var opt = categorySelect.options[categorySelect.selectedIndex];
+        return (opt && opt.getAttribute('data-label')) || '工作坊';
+      }
+
+      function updatePreview() {
+        var title = (titleInput && titleInput.value.trim()) || '未命名活動';
+        var time = (timeInput && timeInput.value.trim()) || '12/29 (二) 14:00';
+        var location = (locationInput && locationInput.value.trim()) || '圖書館 B1 創新沙龍';
+        var quota = (quotaInput && quotaInput.value.trim()) || '50';
+        var desc = (descInput && descInput.value.trim()) || '活動細節將於報名前公布。';
+
+        if (previewCategory) previewCategory.textContent = getCategoryLabel();
+        if (previewTime) previewTime.textContent = time;
+        if (previewTitle) previewTitle.textContent = title;
+        if (previewMeta) previewMeta.textContent = location + ' · 尚餘 ' + quota + ' / ' + quota + ' 名';
+        if (previewDesc) previewDesc.textContent = desc;
+      }
+
+      [titleInput, categorySelect, quotaInput, timeInput, locationInput, descInput].forEach(function (el) {
+        if (el) el.addEventListener('input', updatePreview);
+        if (el) el.addEventListener('change', updatePreview);
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var newEvent = {
+            id: 'evt-custom-' + Date.now(),
+            title: (titleInput && titleInput.value.trim()) || '未命名活動',
+            category: (categorySelect && categorySelect.value) || 'workshop',
+            categoryLabel: getCategoryLabel(),
+            time: (timeInput && timeInput.value.trim()) || '12/29 (二) 14:00',
+            location: (locationInput && locationInput.value.trim()) || '圖書館 B1 創新沙龍',
+            quota: (quotaInput && quotaInput.value.trim()) || '50',
+            desc: (descInput && descInput.value.trim()) || '現場實作與師生交流。'
+          };
+
+          try {
+            var existing = JSON.parse(localStorage.getItem('ai_guide_custom_events') || '[]');
+            existing.unshift(newEvent);
+            localStorage.setItem('ai_guide_custom_events', JSON.stringify(existing));
+          } catch (err) {}
+
+          if (successDesc) {
+            successDesc.textContent = '「' + newEvent.title + '」已同步至教師端活動列表與學生端校園活動專區。';
+          }
+          if (successBanner) {
+            successBanner.removeAttribute('hidden');
+            successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

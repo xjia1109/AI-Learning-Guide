@@ -1,0 +1,489 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 課程單元</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top App Header (Exact Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-lavender-soft flex items-center justify-center text-light-primary border border-light-outline-variant/40">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">psychology</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">精選課程單元</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">建立正確 AI 素養 · 自主學習路徑</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <!-- COMPONENT: button-icon -->
+        <a href="../dialogue/TeacherStudentDialogue.html#teacher-replies-heading" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="查看教師最新回覆" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </a>
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="有新通知" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-light-primary pointer-events-none"></span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Section 1: Overall Course Progress -->
+      <section aria-labelledby="course-progress-heading" class="flex flex-col gap-3">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-4 shadow-sm">
+          <header class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <h2 id="course-progress-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">學習總覽</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">已完成 4/16 個核心單元 · 持續累積中</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">25%</span>
+            </span>
+          </header>
+
+          <div class="w-full h-2.5 rounded-full bg-lavender-soft overflow-hidden" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="課程完成進度 25%">
+            <div class="h-full w-1/4 rounded-full bg-light-primary"></div>
+          </div>
+        </article>
+
+        <!-- Pending Assignment Shortcut -->
+        <a href="AssignmentSubmission.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">作業待繳交</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">截止 12/18</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">期末報告初稿與 AI 使用聲明</h3>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">upload_file</span>
+        </a>
+      </section>
+
+      <!-- Section 2: Learning Units -->
+      <section aria-labelledby="catalog-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="catalog-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">學習單元</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">共 16 個單元</span>
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <!-- Course 1: Active -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+              <header class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">進行中 · 60%</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">單元 2 · 8 分鐘</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">報告撰寫的學術倫理邊界</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+                  釐清「資料整理輔助」與「代寫」差異，安心引用 AI 完成課堂報告。
+                </p>
+              </div>
+              <footer class="flex items-center justify-end pt-1">
+                <a href="CourseUnitDetail.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">繼續單元</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Course 2: Next Up -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">如何用提問鍛鍊批判性思考</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 3: Completed -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low text-success border border-success/20">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">已完成</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AI 資料查證與幻覺辨識入門</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">check_circle</span>
+            </a>
+
+            <!-- Course 4: Copyright & Media -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low text-success border border-success/20">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">已完成</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">9 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">生成式 AI 圖片與簡報著作權</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">check_circle</span>
+            </a>
+
+            <!-- Course 5: Personal Workflow -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">打造低焦慮的個人 AI 學習工作流</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 6: Team Collaboration -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">11 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">跨領域分組報告的 AI 協作規範</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 7: Prompt Engineering -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">寫出精準提示詞的結構化技巧</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 8: Paper Reading -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">用 AI 快速梳理英文學術論文架構</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 9: Coding Assistance -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">除錯與程式碼解說的正確使用方式</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 10: Privacy Protection -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">9 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">避免將敏感研究資料輸入公開模型</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 11: Data Analysis -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">11 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">核對 AI 計算結果與統計推論邏輯</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 12: Presentation Q&A -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">13 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">用 AI 模擬 Q&amp;A 提升上台自信</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 13: Bias & Fairness -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">辨識生成內容中的文化與性別偏誤</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 14: Bilingual Polishing -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">保留原意的學術中英雙向潤飾</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 15: Research Planning -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">從靈感發想到研究問題收斂</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <!-- Course 16: Personal Principles -->
+            <a href="CourseUnitDetail.html" data-component-id="card-course-item" data-component-type="card" data-component-variant="interactive" class="w-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-4 flex items-center justify-between gap-3 hover:border-light-primary/50 hover:bg-lavender-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">未開始</span>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">8 分鐘</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">建立自己的 AI 協作原則清單</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Exact Shell Parity, Active: 課程單元) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="../home/LearningHome.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">首頁</span>
+          </a>
+        </li>
+        <li>
+          <a href="#courses" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">school</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">課程單元</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dialogue/TeacherStudentDialogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="../growth/PersonalGrowthLog.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">成長紀錄</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

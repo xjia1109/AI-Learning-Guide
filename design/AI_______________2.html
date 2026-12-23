@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI學習指南 — 教師端活動管理</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="de59e6e42d9d0d37===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'lavender-tint': '#E5DEFF',
+        'lavender-soft': '#F4EEFF',
+        'light-primary': '#5B3CDD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7459F7',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#5F559A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BDB2FF',
+        'light-on-secondary-container': '#4B4185',
+        'light-tertiary': '#8D4B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B15F00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1ECF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E5E0EE',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E5E0F4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797587',
+        'light-outline-variant': '#C9C4D8',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#C9BFFF',
+        'dark-primary': '#C9BFFF',
+        'dark-on-primary': '#2E009C',
+        'dark-primary-container': '#917EFF',
+        'dark-on-primary-container': '#0F0043',
+        'dark-secondary': '#C9BFFF',
+        'dark-on-secondary': '#302568',
+        'dark-secondary-container': '#493F83',
+        'dark-on-secondary-container': '#BAAFFB',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#D57A1E',
+        'dark-on-tertiary-container': '#1D0A00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E5E0EE',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#35333E',
+        'dark-on-surface': '#E5E0EE',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D8',
+        'dark-outline': '#928EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E5E0EE',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#5D3FE0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/30 px-page-margin py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="TeacherDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回教師端總覽" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight text-balance">教師端活動管理</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">座談與工作坊 · 名額管理</p>
+        </div>
+      </div>
+
+      <a href="TeacherCreateEvent.html" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">新增活動</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-5 flex flex-col gap-6">
+
+      <!-- Search & Filter Bar -->
+      <section aria-label="活動搜尋與狀態篩選" class="flex flex-col gap-3">
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="event-search-input" type="search" placeholder="搜尋活動名稱、類型或地點..." aria-label="搜尋活動名稱、類型或地點" class="w-full rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" aria-pressed="true" class="event-filter-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span>全部</span>
+            <span class="event-filter-count tabular-nums">5</span>
+          </button>
+          <button type="button" data-filter="open" aria-pressed="false" class="event-filter-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+            <span>開放報名中</span>
+            <span class="event-filter-count tabular-nums">4</span>
+          </button>
+          <button type="button" data-filter="draft" aria-pressed="false" class="event-filter-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+            <span>草稿中</span>
+            <span class="event-filter-count tabular-nums">1</span>
+          </button>
+          <button type="button" data-filter="paused" aria-pressed="false" class="event-filter-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary font-label text-label-md transition-colors duration-state-change">
+            <span>已暫停</span>
+            <span class="event-filter-count tabular-nums">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 1: Featured Event Management -->
+      <section id="featured-event-section" aria-labelledby="featured-event-heading" class="flex flex-col gap-3">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-featured="true" data-status="open" data-category="近期焦點" data-time="12/08 (二) 14:00" data-title="數位素養與 AI 協作工作坊" data-location="圖書館 B1 創新沙龍 · 主講：陳教授" data-registered="38" data-quota="50" class="event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3.5 shadow-sm">
+          <header class="flex items-center justify-between gap-2">
+            <span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">近期焦點</span>
+            </span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/08 (二) 14:00</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-1">
+            <h2 id="featured-event-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">數位素養與 AI 協作工作坊</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">圖書館 B1 創新沙龍 · 主講：陳教授</p>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="event-progress-bar h-full bg-light-primary rounded-full" style="width: 76%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums">已報名 38 / 50 人</span>
+            <button type="button" class="toggle-event-btn inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-lavender-soft text-light-primary border border-light-outline-variant font-label hover:bg-lavender-tint transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md">開放報名中</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 2: Semester Events List -->
+      <section aria-labelledby="events-list-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="events-list-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">學期活動列表</h2>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+            <span id="teacher-events-count" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">5 場</span>
+          </span>
+        </div>
+
+        <div id="panel-events" class="flex flex-col gap-3">
+          <article data-component-id="card-teacher-event" data-component-type="card" data-component-variant="action" data-status="open" data-category="師生座談會" data-time="12/15 (二) 18:30" data-title="師生對談：當期末報告遇上 AI" data-location="行政大樓 302 會議室 · 開放現場匿名提問" data-registered="46" data-quota="60" class="event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">師生座談會</span>
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/15 (二) 18:30</span>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">師生對談：當期末報告遇上 AI</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">行政大樓 302 會議室 · 開放現場匿名提問</p>
+            </div>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-sm px-3.5 py-2.5">
+              <span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums">已報名 46 / 60 人</span>
+              <button type="button" class="toggle-event-btn font-label text-label-md text-light-primary hover:underline">開放報名中</button>
+            </div>
+          </article>
+
+          <article data-component-id="card-teacher-event" data-component-type="card" data-component-variant="action" data-status="open" data-category="實戰講座" data-time="12/22 (二) 15:00" data-title="AI 文獻查證與引用實戰講座" data-location="綜合教學館 205 教室" data-registered="29" data-quota="45" class="event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">實戰講座</span>
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/22 (二) 15:00</span>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AI 文獻查證與引用實戰講座</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">綜合教學館 205 教室</p>
+            </div>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-sm px-3.5 py-2.5">
+              <span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums">已報名 29 / 45 人</span>
+              <button type="button" class="toggle-event-btn font-label text-label-md text-light-primary hover:underline">開放報名中</button>
+            </div>
+          </article>
+
+          <article data-component-id="card-teacher-event" data-component-type="card" data-component-variant="action" data-status="open" data-category="分組工作坊" data-time="12/26 (六) 10:00" data-title="蘇格拉底式提問技巧演練" data-location="圖書館 2F 團體討論室 · 助教協同帶領" data-registered="34" data-quota="40" class="event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">分組工作坊</span>
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/26 (六) 10:00</span>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">蘇格拉底式提問技巧演練</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">圖書館 2F 團體討論室 · 助教協同帶領</p>
+            </div>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-sm px-3.5 py-2.5">
+              <span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums">已報名 34 / 40 人</span>
+              <button type="button" class="toggle-event-btn font-label text-label-md text-light-primary hover:underline">開放報名中</button>
+            </div>
+          </article>
+
+          <article data-component-id="card-teacher-event" data-component-type="card" data-component-variant="action" data-status="open" data-category="跨領域分享" data-time="12/30 (三) 16:00" data-title="程式與數據分析的 AI 除錯邊界" data-location="資工系館 101 階梯教室" data-registered="52" data-quota="70" class="event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">跨領域分享</span>
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/30 (三) 16:00</span>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">程式與數據分析的 AI 除錯邊界</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">資工系館 101 階梯教室</p>
+            </div>
+            <div class="flex items-center justify-between bg-light-surface-container-low rounded-sm px-3.5 py-2.5">
+              <span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums">已報名 52 / 70 人</span>
+              <button type="button" class="toggle-event-btn font-label text-label-md text-light-primary hover:underline">開放報名中</button>
+            </div>
+          </article>
+
+          <article data-component-id="card-teacher-event" data-component-type="card" data-component-variant="action" data-status="draft" data-category="草稿中" data-time="01/05 (二) 13:30" data-title="期末專案海報交流與倫理工作坊" data-location="預計開放 80 位名額 · 尚未公開" data-registered="0" data-quota="80" class="event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3 shadow-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">草稿中</span>
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">01/05 (二) 13:30</span>
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>
+              </div>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">期末專案海報交流與倫理工作坊</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">預計開放 80 位名額 · 尚未公開</p>
+            </div>
+            <footer class="flex items-center justify-between bg-light-surface-container-low rounded-sm px-3.5 py-2.5">
+              <span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums">已報名 0 / 80 人</span>
+              <button type="button" class="publish-event-btn px-3.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">立即開放報名</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <p id="events-empty-state" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-center py-8 bg-light-surface-container-lowest border border-light-outline-variant/40 rounded-md">
+          目前沒有符合搜尋或篩選條件的活動。
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Teacher Bottom Navigation Bar -->
+    <nav aria-label="教師端導覽" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest/95 border-t border-light-outline-variant/40 px-4 py-2">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="TeacherDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">總覽</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherAssignmentReview.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rate_review</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">作業評分</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherDialogue.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">師生對話</span>
+          </a>
+        </li>
+        <li>
+          <a href="TeacherEvents.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-sm text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">活動管理</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Event Detail & Quota Management Modal -->
+    <div id="event-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-event-title" class="fixed inset-0 z-50 flex items-center justify-center bg-light-on-surface/50 px-4 py-6">
+      <div class="w-full max-w-[358px] max-h-[82vh] overflow-y-auto bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 shadow-lg flex flex-col gap-3">
+        <header class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="modal-event-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">師生座談會</span>
+              </span>
+              <span id="modal-event-time" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12/15 (二) 18:30</span>
+            </div>
+            <h2 id="modal-event-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">活動詳情與名額管理</h2>
+          </div>
+          <button type="button" id="modal-event-close" aria-label="關閉活動視窗" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="bg-light-surface-container-low border border-light-outline-variant/40 rounded-sm p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">地點與備註</span>
+            <span id="modal-event-status-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary font-label text-label-sm">開放報名中</span>
+          </div>
+          <p id="modal-event-location" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty"></p>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden mt-1">
+            <div id="modal-event-progress" class="h-full bg-light-primary rounded-full" style="width: 0%;"></div>
+          </div>
+          <span id="modal-event-registered-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="modal-event-quota" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">開放名額</label>
+            <input id="modal-event-quota" type="number" min="10" max="300" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="modal-event-status" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">報名狀態</label>
+            <select id="modal-event-status" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+              <option value="open">開放報名中</option>
+              <option value="paused">已暫停報名</option>
+              <option value="draft">草稿中</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" id="modal-event-cancel" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+            取消
+          </button>
+          <button type="button" id="modal-event-save" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">儲存設定</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var eventsList = document.getElementById('panel-events');
+      var eventsCount = document.getElementById('teacher-events-count');
+      var searchInput = document.getElementById('event-search-input');
+      var emptyState = document.getElementById('events-empty-state');
+      var filterTabs = document.querySelectorAll('.event-filter-tab');
+      var currentFilter = 'all';
+
+      var modal = document.getElementById('event-detail-modal');
+      var modalBadge = document.getElementById('modal-event-badge');
+      var modalTime = document.getElementById('modal-event-time');
+      var modalTitle = document.getElementById('modal-event-title');
+      var modalLocation = document.getElementById('modal-event-location');
+      var modalStatusPill = document.getElementById('modal-event-status-pill');
+      var modalProgress = document.getElementById('modal-event-progress');
+      var modalRegisteredText = document.getElementById('modal-event-registered-text');
+      var modalQuotaInput = document.getElementById('modal-event-quota');
+      var modalStatusSelect = document.getElementById('modal-event-status');
+      var modalCloseBtn = document.getElementById('modal-event-close');
+      var modalCancelBtn = document.getElementById('modal-event-cancel');
+      var modalSaveBtn = document.getElementById('modal-event-save');
+      var activeCard = null;
+
+      function createCustomEventCard(ev) {
+        var card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-teacher-event');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'action');
+        card.setAttribute('data-status', 'open');
+        card.setAttribute('data-category', ev.categoryLabel || '新發布活動');
+        card.setAttribute('data-time', ev.time || '12/29 (二) 14:00');
+        card.setAttribute('data-title', ev.title || '新發布活動');
+        card.setAttribute('data-location', ev.location || '圖書館 B1 創新沙龍');
+        card.setAttribute('data-registered', '0');
+        card.setAttribute('data-quota', String(ev.quota || '50'));
+        card.className = 'event-card cursor-pointer w-full bg-light-surface-container-lowest border border-light-outline-variant/60 hover:border-light-primary/50 hover:bg-lavender-soft/20 transition-colors duration-state-change rounded-md p-5 flex flex-col gap-3 shadow-sm';
+        card.innerHTML =
+          '<header class="flex items-center justify-between gap-2">' +
+            '<span class="event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary">' +
+              '<span data-design-text-token="label-md" class="font-label text-label-md"></span>' +
+            '</span>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>' +
+              '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chevron_right</span>' +
+            '</div>' +
+          '</header>' +
+          '<div class="flex flex-col gap-1">' +
+            '<h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface"></h3>' +
+            '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>' +
+          '</div>' +
+          '<div class="flex items-center justify-between bg-light-surface-container-low rounded-sm px-3.5 py-2.5">' +
+            '<span data-design-text-token="body-sm" class="event-quota-text font-body text-body-sm text-light-on-surface-variant tabular-nums"></span>' +
+            '<button type="button" class="toggle-event-btn font-label text-label-md text-light-primary hover:underline">開放報名中</button>' +
+          '</div>';
+        card.querySelector('.event-badge span').textContent = ev.categoryLabel || '新發布活動';
+        card.querySelector('header div span[data-design-text-token="body-sm"]').textContent = ev.time || '12/29 (二) 14:00';
+        card.querySelector('h3').textContent = ev.title || '新發布活動';
+        card.querySelector('div.flex.flex-col.gap-1 p').textContent = ev.location || '圖書館 B1 創新沙龍';
+        card.querySelector('.event-quota-text').textContent = '已報名 0 / ' + (ev.quota || '50') + ' 人';
+        return card;
+      }
+
+      try {
+        var customEvents = JSON.parse(localStorage.getItem('ai_guide_custom_events') || '[]');
+        if (eventsList && Array.isArray(customEvents) && customEvents.length > 0) {
+          customEvents.forEach(function (ev) {
+            eventsList.prepend(createCustomEventCard(ev));
+          });
+        }
+      } catch (err) {}
+
+      function getListCards() {
+        return Array.prototype.slice.call(document.querySelectorAll('#panel-events .event-card'));
+      }
+
+      function updateCountsAndFilter() {
+        var listCards = getListCards();
+        var counts = { all: listCards.length, open: 0, draft: 0, paused: 0 };
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+
+        listCards.forEach(function (card) {
+          var status = card.getAttribute('data-status') || 'open';
+          if (counts.hasOwnProperty(status)) counts[status] += 1;
+
+          var text = [
+            card.getAttribute('data-title') || '',
+            card.getAttribute('data-category') || '',
+            card.getAttribute('data-location') || '',
+            card.getAttribute('data-time') || ''
+          ].join(' ').toLowerCase();
+
+          var matchesStatus = currentFilter === 'all' || status === currentFilter;
+          var matchesSearch = !query || text.indexOf(query) !== -1;
+          var shouldShow = matchesStatus && matchesSearch;
+          card.hidden = !shouldShow;
+          if (shouldShow) visibleCount += 1;
+        });
+
+        filterTabs.forEach(function (tab) {
+          var key = tab.getAttribute('data-filter');
+          var countEl = tab.querySelector('.event-filter-count');
+          if (countEl && counts.hasOwnProperty(key)) {
+            countEl.textContent = String(counts[key]);
+          }
+        });
+
+        if (eventsCount) {
+          eventsCount.textContent = visibleCount + ' 場';
+        }
+        if (emptyState) {
+          emptyState.hidden = visibleCount > 0;
+        }
+      }
+
+      function syncCardAppearance(card, newStatus, newQuota) {
+        var registered = parseInt(card.getAttribute('data-registered') || '0', 10);
+        var quota = parseInt(newQuota || card.getAttribute('data-quota') || '50', 10);
+        card.setAttribute('data-status', newStatus);
+        card.setAttribute('data-quota', String(quota));
+
+        var quotaText = card.querySelector('.event-quota-text');
+        if (quotaText) {
+          quotaText.textContent = '已報名 ' + registered + ' / ' + quota + ' 人';
+        }
+        var progressBar = card.querySelector('.event-progress-bar');
+        if (progressBar && quota > 0) {
+          progressBar.style.width = Math.min(100, Math.round((registered / quota) * 100)) + '%';
+        }
+
+        var badge = card.querySelector('.event-badge');
+        var badgeSpan = badge ? badge.querySelector('span') : null;
+        var category = card.getAttribute('data-category') || '活動';
+        if (badge && badgeSpan) {
+          if (newStatus === 'draft') {
+            badge.className = 'event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant';
+            badgeSpan.textContent = '草稿中';
+          } else if (newStatus === 'paused') {
+            badge.className = 'event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant';
+            badgeSpan.textContent = category === '草稿中' ? '已暫停' : category;
+          } else {
+            badge.className = 'event-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary';
+            badgeSpan.textContent = category === '草稿中' ? '工作坊' : category;
+          }
+        }
+
+        var toggleBtn = card.querySelector('.toggle-event-btn');
+        var publishBtn = card.querySelector('.publish-event-btn');
+        if (toggleBtn) {
+          var target = toggleBtn.querySelector('span[data-design-text-token]') || toggleBtn;
+          if (newStatus === 'open') {
+            target.textContent = '開放報名中';
+          } else if (newStatus === 'paused') {
+            target.textContent = '已暫停報名';
+          } else {
+            target.textContent = '草稿中';
+          }
+        }
+        if (publishBtn) {
+          var pSpan = publishBtn.querySelector('span');
+          if (newStatus === 'open') {
+            if (pSpan) pSpan.textContent = '開放報名中';
+            publishBtn.className = 'toggle-event-btn font-label text-label-md text-light-primary hover:underline';
+          } else if (newStatus === 'paused') {
+            if (pSpan) pSpan.textContent = '已暫停報名';
+            publishBtn.className = 'toggle-event-btn font-label text-label-md text-light-on-surface-variant hover:underline';
+          } else {
+            if (pSpan) pSpan.textContent = '立即開放報名';
+            publishBtn.className = 'publish-event-btn px-3.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change';
+          }
+        }
+      }
+
+      function updateModalPreview(registered, quota, status) {
+        var pct = quota > 0 ? Math.min(100, Math.round((registered / quota) * 100)) : 0;
+        if (modalProgress) modalProgress.style.width = pct + '%';
+        if (modalRegisteredText) modalRegisteredText.textContent = '目前已報名 ' + registered + ' / ' + quota + ' 人（' + pct + '%）';
+        if (modalStatusPill) {
+          if (status === 'open') {
+            modalStatusPill.textContent = '開放報名中';
+            modalStatusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-soft text-light-primary font-label text-label-sm';
+          } else if (status === 'paused') {
+            modalStatusPill.textContent = '已暫停報名';
+            modalStatusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm';
+          } else {
+            modalStatusPill.textContent = '草稿中';
+            modalStatusPill.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          }
+        }
+      }
+
+      function openEventModal(card) {
+        activeCard = card;
+        var category = card.getAttribute('data-category') || '活動';
+        var time = card.getAttribute('data-time') || '';
+        var title = card.getAttribute('data-title') || '';
+        var location = card.getAttribute('data-location') || '';
+        var registered = parseInt(card.getAttribute('data-registered') || '0', 10);
+        var quota = parseInt(card.getAttribute('data-quota') || '50', 10);
+        var status = card.getAttribute('data-status') || 'open';
+
+        if (modalBadge) {
+          var badgeSpan = modalBadge.querySelector('span');
+          if (badgeSpan) badgeSpan.textContent = category;
+        }
+        if (modalTime) modalTime.textContent = time;
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalLocation) modalLocation.textContent = location;
+        if (modalQuotaInput) modalQuotaInput.value = String(quota);
+        if (modalStatusSelect) modalStatusSelect.value = status;
+        updateModalPreview(registered, quota, status);
+
+        if (modal) modal.removeAttribute('hidden');
+      }
+
+      function closeEventModal() {
+        if (modal) modal.setAttribute('hidden', '');
+        activeCard = null;
+      }
+
+      document.addEventListener('click', function (e) {
+        var toggleBtn = e.target.closest('.toggle-event-btn');
+        if (toggleBtn) {
+          e.stopPropagation();
+          var card = toggleBtn.closest('.event-card');
+          if (!card) return;
+          var nextStatus = card.getAttribute('data-status') === 'open' ? 'paused' : 'open';
+          syncCardAppearance(card, nextStatus, card.getAttribute('data-quota'));
+          updateCountsAndFilter();
+          return;
+        }
+
+        var publishBtn = e.target.closest('.publish-event-btn');
+        if (publishBtn) {
+          e.stopPropagation();
+          var card = publishBtn.closest('.event-card');
+          if (!card) return;
+          syncCardAppearance(card, 'open', card.getAttribute('data-quota'));
+          updateCountsAndFilter();
+          return;
+        }
+
+        var card = e.target.closest('.event-card');
+        if (card) {
+          openEventModal(card);
+        }
+      });
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentFilter = tab.getAttribute('data-filter') || 'all';
+          filterTabs.forEach(function (btn) {
+            var isSelected = btn === tab;
+            btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            btn.className = isSelected
+              ? 'event-filter-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'event-filter-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-lavender-soft hover:text-light-primary font-label text-label-md transition-colors duration-state-change';
+          });
+          updateCountsAndFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', updateCountsAndFilter);
+      }
+
+      if (modalQuotaInput) {
+        modalQuotaInput.addEventListener('input', function () {
+          if (!activeCard) return;
+          var registered = parseInt(activeCard.getAttribute('data-registered') || '0', 10);
+          var quota = parseInt(modalQuotaInput.value || '50', 10);
+          updateModalPreview(registered, quota, modalStatusSelect ? modalStatusSelect.value : 'open');
+        });
+      }
+
+      if (modalStatusSelect) {
+        modalStatusSelect.addEventListener('change', function () {
+          if (!activeCard) return;
+          var registered = parseInt(activeCard.getAttribute('data-registered') || '0', 10);
+          var quota = parseInt(modalQuotaInput ? modalQuotaInput.value : '50', 10);
+          updateModalPreview(registered, quota, modalStatusSelect.value);
+        });
+      }
+
+      if (modalSaveBtn) {
+        modalSaveBtn.addEventListener('click', function () {
+          if (!activeCard) return;
+          var newQuota = Math.max(10, parseInt(modalQuotaInput ? modalQuotaInput.value : '50', 10) || 50);
+          var newStatus = modalStatusSelect ? modalStatusSelect.value : 'open';
+          syncCardAppearance(activeCard, newStatus, newQuota);
+          updateCountsAndFilter();
+          closeEventModal();
+        });
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeEventModal);
+      if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeEventModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeEventModal();
+        });
+      }
+
+      updateCountsAndFilter();
+    })();
+  </script>
+
+
+</body></html>
